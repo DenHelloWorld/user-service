@@ -1,0 +1,49 @@
+import { ArgumentsHost, Catch } from '@nestjs/common';
+import { BaseRpcExceptionFilter, RpcException } from '@nestjs/microservices';
+import { Observable, throwError } from 'rxjs';
+
+interface PostgresErrorLike {
+  code?: unknown;
+  driverError?: {
+    code?: unknown;
+  };
+}
+
+function getPostgresErrorCode(exception: unknown): string | undefined {
+  if (typeof exception !== 'object' || exception === null) {
+    return undefined;
+  }
+
+  const candidate = exception as PostgresErrorLike;
+  if (typeof candidate.code === 'string') {
+    return candidate.code;
+  }
+
+  if (
+    typeof candidate.driverError === 'object' &&
+    candidate.driverError !== null &&
+    typeof candidate.driverError.code === 'string'
+  ) {
+    return candidate.driverError.code;
+  }
+
+  return undefined;
+}
+
+@Catch()
+export class GrpcExceptionFilter extends BaseRpcExceptionFilter {
+  catch(exception: unknown, host: ArgumentsHost): Observable<never> {
+    if (exception instanceof RpcException) {
+      return throwError(() => exception.getError());
+    }
+
+    if (getPostgresErrorCode(exception) === '23505') {
+      return throwError(() => ({
+        code: 6,
+        message: 'Customer already exists',
+      }));
+    }
+
+    return super.catch(exception, host) as Observable<never>;
+  }
+}
