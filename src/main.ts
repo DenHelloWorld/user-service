@@ -18,7 +18,7 @@ async function bootstrap() {
         package: 'user',
         protoPath: join(
           process.cwd(),
-          'node_modules/@DenHelloWorld/service-protos/dist/src/users/user.proto',
+          'node_modules/@DenHelloWorld/service-protos/dist/src/proto/users/user.proto',
         ),
         loader: {
           includeDirs: [

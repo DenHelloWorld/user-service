@@ -3,10 +3,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as crypto from 'crypto';
 import {
-  Customer,
   RegisterUserRequest,
   ServiceResponse,
 } from '@DenHelloWorld/service-protos/dist/proto/users/user';
+import { Customer } from '@DenHelloWorld/service-protos/dist/proto/users/customer';
 import { CustomerEntity, CustomerRole } from './entities/customer.entity';
 import { PasswordService } from '../auth/password.service';
 
@@ -61,10 +61,8 @@ export class UserService {
       phone: customer.phone,
       role: customer.role,
       isVerified: customer.isVerified,
-      createdAt:
-        customer.createdAt?.toISOString?.() ?? String(customer.createdAt ?? ''),
-      updatedAt:
-        customer.updatedAt?.toISOString?.() ?? String(customer.updatedAt ?? ''),
+      createdAt: customer.createdAt,
+      updatedAt: customer.updatedAt,
     };
   }
 }

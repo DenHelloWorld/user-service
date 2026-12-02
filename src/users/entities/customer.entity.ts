@@ -5,7 +5,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { Customer } from '@DenHelloWorld/service-protos/dist/proto/users/user';
+import { Customer } from '@DenHelloWorld/service-protos/dist/proto/users/customer';
 
 export enum CustomerRole {
   CUSTOMER = 'CUSTOMER',
