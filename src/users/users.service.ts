@@ -9,6 +9,7 @@ import {
 import { Customer } from '@DenHelloWorld/service-protos/dist/proto/users/customer';
 import { CustomerEntity, CustomerRole } from './entities/customer.entity';
 import { PasswordService } from '../auth/password.service';
+import { toTimestamp } from '../common/timestamp.util';
 
 @Injectable()
 export class UserService {
@@ -61,8 +62,8 @@ export class UserService {
       phone: customer.phone,
       role: customer.role,
       isVerified: customer.isVerified,
-      createdAt: customer.createdAt,
-      updatedAt: customer.updatedAt,
+      createdAt: toTimestamp(customer.createdAt),
+      updatedAt: toTimestamp(customer.updatedAt),
     };
   }
 }
