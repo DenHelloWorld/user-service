@@ -4,6 +4,7 @@ import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { join } from 'path';
 import { AppModule } from './app.module';
 import { GrpcExceptionFilter } from './grpc-exception.filter';
+import { createRpcValidationPipe } from './common/rpc-validation.pipe';
 
 async function bootstrap() {
   const logger = new Logger('Bootstrap');
@@ -32,6 +33,7 @@ async function bootstrap() {
   );
 
   app.useGlobalFilters(new GrpcExceptionFilter());
+  app.useGlobalPipes(createRpcValidationPipe());
 
   await app.listen();
   logger.log(`gRPC UserService is running on ${url}`);
