@@ -1,6 +1,7 @@
 import { ArgumentsHost, Catch } from '@nestjs/common';
 import { BaseRpcExceptionFilter, RpcException } from '@nestjs/microservices';
 import { Observable, throwError } from 'rxjs';
+import { status } from '@grpc/grpc-js';
 
 interface PostgresErrorLike {
   code?: unknown;
@@ -37,10 +38,19 @@ export class GrpcExceptionFilter extends BaseRpcExceptionFilter {
       return throwError(() => exception.getError());
     }
 
-    if (getPostgresErrorCode(exception) === '23505') {
+    const postgresErrorCode = getPostgresErrorCode(exception);
+
+    if (postgresErrorCode === '23505') {
       return throwError(() => ({
-        code: 6,
+        code: status.ALREADY_EXISTS,
         message: 'Customer already exists',
+      }));
+    }
+
+    if (postgresErrorCode === '23502') {
+      return throwError(() => ({
+        code: status.INVALID_ARGUMENT,
+        message: 'A required field is missing',
       }));
     }
 
