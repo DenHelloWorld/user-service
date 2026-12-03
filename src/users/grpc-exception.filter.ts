@@ -54,6 +54,13 @@ export class GrpcExceptionFilter extends BaseRpcExceptionFilter {
       }));
     }
 
+    if (postgresErrorCode === '22P02') {
+      return throwError(() => ({
+        code: status.INVALID_ARGUMENT,
+        message: 'Invalid field format',
+      }));
+    }
+
     return super.catch(exception, host) as Observable<never>;
   }
 }
