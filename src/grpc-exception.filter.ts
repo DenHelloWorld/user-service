@@ -4,7 +4,7 @@ import { Observable, throwError } from 'rxjs';
 
 @Catch(RpcException)
 export class GrpcExceptionFilter extends BaseRpcExceptionFilter {
-  catch(exception: RpcException, host: ArgumentsHost): Observable<any> {
+  public catch(exception: RpcException, _host: ArgumentsHost): Observable<any> {
     return throwError(() => exception.getError());
   }
 }

@@ -6,25 +6,24 @@ import { AppModule } from './app.module';
 import { GrpcExceptionFilter } from './grpc-exception.filter';
 import { createRpcValidationPipe } from './common/rpc-validation.pipe';
 
-async function bootstrap() {
+async function bootstrap(): Promise<void> {
   const logger = new Logger('Bootstrap');
-  const port = process.env.USER_SERVICE_PORT || 50051;
+  const port = process.env.USER_SERVICE_PORT ?? 50051;
   const url = `0.0.0.0:${port}`;
 
-  const app = await NestFactory.createMicroservice<MicroserviceOptions>(
-    AppModule,
-    {
-      transport: Transport.GRPC,
-      options: {
-        package: 'user',
-        protoPath: join(process.cwd(), 'dist/proto/users/user.proto'),
-        loader: {
-          includeDirs: [join(process.cwd(), 'dist')],
-        },
-        url,
+  const options: MicroserviceOptions = {
+    transport: Transport.GRPC,
+    options: {
+      package: 'user',
+      protoPath: join(process.cwd(), 'dist/proto/users/user.proto'),
+      loader: {
+        includeDirs: [join(process.cwd(), 'dist')],
       },
+      url,
     },
-  );
+  };
+
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, options);
 
   app.useGlobalFilters(new GrpcExceptionFilter());
   app.useGlobalPipes(createRpcValidationPipe());

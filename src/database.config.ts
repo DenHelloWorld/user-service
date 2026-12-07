@@ -1,6 +1,9 @@
+import { DataSourceOptions } from 'typeorm';
 import { CustomerEntity } from './users/entities/customer.entity';
 
-export function createDatabaseOptions(get: (key: string, def: string) => string) {
+export function createDatabaseOptions(
+  get: (key: string, def: string) => string,
+): DataSourceOptions {
   return {
     type: 'postgres' as const,
     host: get('DB_HOST', 'localhost'),

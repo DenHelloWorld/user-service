@@ -1,5 +1,6 @@
-import { IsEmail, IsIn, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsEnum, IsString, MinLength } from 'class-validator';
 import { RegisterUserRequest } from '../../generated/proto/users/user';
+import { CustomerRole } from '../entities/customer.entity';
 
 export class RegisterUserDto implements RegisterUserRequest {
   @IsString()
@@ -14,8 +15,8 @@ export class RegisterUserDto implements RegisterUserRequest {
   @IsString()
   phone: string;
 
-  @IsIn(['CUSTOMER', 'ADMIN'])
-  role: string;
+  @IsEnum(CustomerRole)
+  role: CustomerRole;
 
   @IsString()
   @MinLength(6)

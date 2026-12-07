@@ -11,7 +11,7 @@ export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @GrpcMethod('UserService', 'RegisterCustomer')
-  registerCustomer(data: RegisterUserDto): Promise<ServiceResponse> {
+  public registerCustomer(data: RegisterUserDto): Promise<ServiceResponse> {
     return this.userService.registerCustomer(data);
   }
 }

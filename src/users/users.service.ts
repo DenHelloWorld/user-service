@@ -2,13 +2,12 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as crypto from 'crypto';
-import {
-  RegisterUserRequest,
-  ServiceResponse,
-} from '../generated/proto/users/user';
+import { ServiceResponse } from '../generated/proto/users/user';
 import { Customer } from '../generated/proto/users/customer';
-import { CustomerEntity, CustomerRole } from './entities/customer.entity';
+import { CustomerEntity } from './entities/customer.entity';
 import { PasswordService } from '../auth/password.service';
+import { RegisterUserDto } from './dto/register-user.dto';
+import { VerifyTokenPair } from './users.model';
 import { toTimestamp } from '../common/timestamp.util';
 
 @Injectable()
@@ -19,8 +18,8 @@ export class UserService {
     private readonly passwordService: PasswordService,
   ) {}
 
-  async registerCustomer(
-    request: RegisterUserRequest,
+  public async registerCustomer(
+    request: RegisterUserDto,
   ): Promise<ServiceResponse> {
     const password = await this.passwordService.encodePassword(
       request.password,
@@ -28,8 +27,11 @@ export class UserService {
     const verifyTokens = this.generateVerifyToken();
 
     const customerEntity = this.customersRepository.create({
-      ...request,
-      role: request.role as CustomerRole,
+      firstName: request.firstName,
+      lastName: request.lastName,
+      email: request.email,
+      phone: request.phone,
+      role: request.role,
       password,
       verifyToken: verifyTokens.hashedVerifyToken,
     });
@@ -43,7 +45,7 @@ export class UserService {
     };
   }
 
-  private generateVerifyToken() {
+  private generateVerifyToken(): VerifyTokenPair {
     const verifyToken = crypto.randomBytes(32).toString('hex');
     const hashedVerifyToken = crypto
       .createHash('sha256')
@@ -55,7 +57,7 @@ export class UserService {
 
   private toCustomerPayload(customer: CustomerEntity): Customer {
     return {
-      id: String(customer.id),
+      id: customer.id,
       firstName: customer.firstName,
       lastName: customer.lastName,
       email: customer.email,

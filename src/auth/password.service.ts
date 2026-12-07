@@ -5,14 +5,11 @@ import * as bcrypt from 'bcrypt';
 export class PasswordService {
   private readonly saltRounds = 10;
 
-  async encodePassword(password: string): Promise<string> {
+  public encodePassword(password: string): Promise<string> {
     return bcrypt.hash(password, this.saltRounds);
   }
 
-  async comparePassword(
-    plainPassword: string,
-    hashedPassword: string,
-  ): Promise<boolean> {
+  public comparePassword(plainPassword: string, hashedPassword: string): Promise<boolean> {
     return bcrypt.compare(plainPassword, hashedPassword);
   }
 }
