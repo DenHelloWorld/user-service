@@ -17,15 +17,9 @@ async function bootstrap() {
       transport: Transport.GRPC,
       options: {
         package: 'user',
-        protoPath: join(
-          process.cwd(),
-          'node_modules/@DenHelloWorld/service-protos/dist/src/proto/users/user.proto',
-        ),
+        protoPath: join(process.cwd(), 'dist/proto/users/user.proto'),
         loader: {
-          includeDirs: [
-            join(process.cwd(), 'node_modules/@DenHelloWorld/service-protos/dist/src'),
-            join(process.cwd(), 'node_modules/google-protobuf'),
-          ],
+          includeDirs: [join(process.cwd(), 'dist')],
         },
         url,
       },

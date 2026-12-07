@@ -1,5 +1,5 @@
 import { IsEmail, IsIn, IsString, MinLength } from 'class-validator';
-import { RegisterUserRequest } from '@DenHelloWorld/service-protos/dist/proto/users/user';
+import { RegisterUserRequest } from '../../generated/proto/users/user';
 
 export class RegisterUserDto implements RegisterUserRequest {
   @IsString()

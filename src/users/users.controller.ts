@@ -1,6 +1,6 @@
 import { Controller, UseFilters } from '@nestjs/common';
 import { GrpcMethod } from '@nestjs/microservices';
-import { ServiceResponse } from '@DenHelloWorld/service-protos/dist/proto/users/user';
+import { ServiceResponse } from '../generated/proto/users/user';
 import { UserService } from './users.service';
 import { GrpcExceptionFilter } from './grpc-exception.filter';
 import { RegisterUserDto } from './dto/register-user.dto';

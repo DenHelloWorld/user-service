@@ -5,8 +5,8 @@ import * as crypto from 'crypto';
 import {
   RegisterUserRequest,
   ServiceResponse,
-} from '@DenHelloWorld/service-protos/dist/proto/users/user';
-import { Customer } from '@DenHelloWorld/service-protos/dist/proto/users/customer';
+} from '../generated/proto/users/user';
+import { Customer } from '../generated/proto/users/customer';
 import { CustomerEntity, CustomerRole } from './entities/customer.entity';
 import { PasswordService } from '../auth/password.service';
 import { toTimestamp } from '../common/timestamp.util';
